@@ -55,6 +55,8 @@ class AdminPanelProvider extends PanelProvider
                 [AppAuthentication::make()->recoverable()],
                 isRequired: (bool) config('portfolio.admin.require_2fa'),
             )
+            // Group titles stay put and every menu item is always visible (no collapsing).
+            ->collapsibleNavigationGroups(false)
             ->navigationGroups([
                 NavigationGroup::make('Content'),
                 NavigationGroup::make('Portfolio'),

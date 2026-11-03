@@ -12,6 +12,29 @@
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
 }
 
+/* Sidebar: white panel with a shadow, black text. Groups are always open (AdminPanelProvider:
+   collapsibleNavigationGroups(false)), so every title and item is visible at once. */
+.fi-main-sidebar,
+.fi-main-sidebar .fi-sidebar-header {
+    @apply bg-white;
+}
+
+.fi-main-sidebar {
+    @apply shadow-lg;
+}
+
+.fi-sidebar-group-label {
+    @apply font-semibold text-gray-950;
+}
+
+.fi-sidebar-item:not(.fi-active) .fi-sidebar-item-label {
+    @apply text-gray-950;
+}
+
+.fi-sidebar-item:not(.fi-active) .fi-sidebar-item-icon {
+    @apply text-gray-700;
+}
+
 /* Brand mark in the sidebar/top bar: the site's </> logo. */
 .site-brand {
     display: flex;
