@@ -27,6 +27,11 @@ class FaqResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedQuestionMarkCircle;
 
+    // Filament would derive "Faq" / "Faqs" from the class name.
+    protected static ?string $modelLabel = 'FAQ';
+
+    protected static ?string $pluralModelLabel = 'FAQs';
+
     public static function form(Schema $schema): Schema
     {
         return FaqForm::configure($schema);

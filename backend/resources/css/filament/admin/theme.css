@@ -20,11 +20,57 @@
 }
 
 .fi-main-sidebar {
-    @apply shadow-lg;
+    @apply border-e border-gray-200;
+    /* Sideways, so the edge reads as a raised panel next to the content. */
+    box-shadow: 4px 0 16px -6px rgb(0 0 0 / 0.12);
+}
+
+/*
+ * Compact rhythm: Filament's defaults (40px items, 28px between groups, 32px top/bottom padding)
+ * make the 14 links ~1016px tall, so on a 768px laptop screen the Inbox and Site groups sat
+ * below the fold with no visible scrollbar. These sizes fit every link in ~670px.
+ */
+.fi-sidebar-nav {
+    @apply py-3;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gray-300) transparent;
+}
+
+.fi-sidebar-nav-groups {
+    @apply gap-y-0;
+}
+
+.fi-sidebar-group {
+    @apply gap-y-0;
+}
+
+/* Each section is set apart by a rule and some space (the ungrouped Dashboard comes first). */
+.fi-sidebar-group + .fi-sidebar-group {
+    @apply mt-2 border-t border-gray-200 pt-2;
+}
+
+.fi-sidebar-group-btn {
+    @apply px-2 py-1;
 }
 
 .fi-sidebar-group-label {
-    @apply font-semibold text-gray-950;
+    @apply text-sm leading-5 font-semibold text-gray-950;
+}
+
+.fi-sidebar-group-items {
+    @apply gap-y-0.5;
+}
+
+.fi-sidebar-item-btn {
+    @apply px-2 py-1;
+}
+
+.fi-sidebar-item-btn > .fi-icon {
+    @apply size-5;
+}
+
+.fi-sidebar-item-label {
+    @apply leading-5;
 }
 
 .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-label {
