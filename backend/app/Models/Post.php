@@ -20,6 +20,7 @@ use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 
 #[Fillable([
+    'section_copy',
     'category_id', 'title', 'slug', 'locale', 'translation_of_id', 'excerpt', 'body', 'featured', 'reading_time', 'cover_alt',
     'related_service_id', 'status', 'published_at', 'meta_title', 'meta_description',
     'focus_keyword', 'canonical_url', 'noindex', 'search_text',
@@ -38,7 +39,10 @@ class Post extends Model implements HasMedia
 
     protected function casts(): array
     {
-        return ['featured' => 'boolean', 'reading_time' => 'integer', 'body' => 'array', 'noindex' => 'boolean'];
+        return [
+            'section_copy' => 'array',
+            'featured' => 'boolean', 'reading_time' => 'integer', 'body' => 'array', 'noindex' => 'boolean',
+        ];
     }
 
     protected static function booted(): void

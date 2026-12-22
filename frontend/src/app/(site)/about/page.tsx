@@ -39,6 +39,7 @@ export default async function AboutPage() {
 
   const { content } = page;
   const { profile } = settings;
+  const cvHref = content.hero.cv_href || profile.cv_url;
 
   return (
     <>
@@ -65,18 +66,18 @@ export default async function AboutPage() {
               className="text-lead mt-6 [&>p]:mt-4 [&>p:first-child]:mt-0"
             />
             <div className="tablet:w-auto tablet:flex-row mt-8 flex w-full flex-col gap-4">
-              <Button href="/contact" fullWidth className="tablet:w-auto">
-                Get In Touch <ArrowUpRight className="size-3.5" />
+              <Button href={content.hero.contact_href || "/contact"} fullWidth className="tablet:w-auto">
+                {content.hero.contact_label || "Get In Touch"} <ArrowUpRight className="size-3.5" />
               </Button>
-              {profile.cv_url ? (
+              {cvHref ? (
                 <Button
-                  href={profile.cv_url}
+                  href={cvHref}
                   variant="outline"
                   fullWidth
                   className="tablet:w-auto"
                   download
                 >
-                  Download CV{" "}
+                  {content.hero.cv_label || "Download CV"}{" "}
                   <Download
                     className="size-4.5"
                     strokeWidth={1.8}
@@ -141,7 +142,7 @@ export default async function AboutPage() {
       </Section>
 
       <CtaBand heading={content.cta.heading} text={content.cta.text}>
-        <Button href="/contact">
+        <Button href={content.cta.href || "/contact"}>
           {content.cta.button} <ArrowUpRight className="size-3.5" />
         </Button>
       </CtaBand>

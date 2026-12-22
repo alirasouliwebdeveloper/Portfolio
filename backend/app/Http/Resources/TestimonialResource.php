@@ -21,7 +21,7 @@ class TestimonialResource extends JsonResource
             'company' => $this->company,
             'initials' => $this->initials,
             'rating' => $this->rating,
-            'avatar' => self::imageOf($this->resource, 'avatar', $this->name),
+            'avatar' => self::imageOf($this->resource, 'avatar', $this->avatar_alt ?? $this->name),
         ];
     }
 }

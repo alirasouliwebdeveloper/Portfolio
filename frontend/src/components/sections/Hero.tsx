@@ -17,6 +17,7 @@ type HeroProps = {
 
 export function Hero({ content, settings, firstProject }: HeroProps) {
   const { profile } = settings;
+  const cvHref = content.cv_href || profile.cv_url;
 
   return (
     <section
@@ -31,7 +32,7 @@ export function Hero({ content, settings, firstProject }: HeroProps) {
             className="text-hero-h1 tracking-h1 text-text mt-6 leading-[1.08]"
           >
             {content.greeting}{" "}
-            <span className="text-accent-soft">{profile.name}</span>
+            <span className="text-accent-soft">{content.heading || profile.name}</span>
           </h1>
           <p className="text-hero-sub tracking-h1 text-text mt-2.5 leading-[1.15] font-semibold">
             {profile.headline}
@@ -43,22 +44,22 @@ export function Hero({ content, settings, firstProject }: HeroProps) {
           <div className="tablet:w-auto tablet:flex-row mt-9 flex w-full flex-col gap-4">
             <Button
               href={
-                firstProject ? `/projects/${firstProject.slug}` : "/projects"
+                content.work_href || (firstProject ? `/projects/${firstProject.slug}` : "/projects")
               }
               fullWidth
               className="tablet:w-auto"
             >
-              View My Work <ArrowUpRight className="size-3.5" />
+              {content.work_label || "View My Work"} <ArrowUpRight className="size-3.5" />
             </Button>
-            {profile.cv_url ? (
+            {cvHref ? (
               <Button
-                href={profile.cv_url}
+                href={cvHref}
                 variant="outline"
                 fullWidth
                 className="tablet:w-auto"
                 download
               >
-                Download CV{" "}
+                {content.cv_label || "Download CV"}{" "}
                 <Download
                   className="size-4.5"
                   strokeWidth={1.8}

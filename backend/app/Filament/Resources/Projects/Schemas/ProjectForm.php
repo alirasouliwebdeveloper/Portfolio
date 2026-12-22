@@ -90,6 +90,17 @@ class ProjectForm
                         Select::make('testimonial_id')->relationship('testimonial', 'name')->searchable()->preload(),
                         Toggle::make('featured')->helperText('Shown in Featured Projects on the home page.'),
                     ]),
+                    Tab::make('Section text and links')->schema([
+                        TextInput::make('section_copy.live_label')->label('Live label')->maxLength(255),
+                        TextInput::make('section_copy.overview_eyebrow')->label('Overview eyebrow')->maxLength(255),
+                        TextInput::make('section_copy.overview_heading')->label('Overview heading')->maxLength(255),
+                        TextInput::make('section_copy.features_eyebrow')->label('Features eyebrow')->maxLength(255),
+                        TextInput::make('section_copy.features_heading')->label('Features heading')->maxLength(255),
+                        TextInput::make('section_copy.screens_eyebrow')->label('Screens eyebrow')->maxLength(255),
+                        TextInput::make('section_copy.screens_heading')->label('Screens heading')->maxLength(255),
+                        TextInput::make('section_copy.stack_heading')->label('Stack heading')->maxLength(255),
+                        TextInput::make('section_copy.next_label')->label('Next label')->maxLength(255),
+                    ]),
                     Tab::make('Publish')->icon('heroicon-o-calendar-days')->schema([Fields::publishing(), Fields::language('title')]),
                 ],
                 input: fn (Get $get): SeoInput => SeoInput::fromPlainText(

@@ -19,7 +19,7 @@ use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 
 #[Fillable([
-    'slug', 'locale', 'translation_of_id', 'nav_label', 'title', 'h1', 'lead', 'icon', 'hero_image_alt', 'floating_metric',
+    'slug', 'locale', 'translation_of_id', 'nav_label', 'title', 'h1', 'lead', 'icon', 'hero_image_alt', 'floating_metric', 'section_copy',
     'pains', 'offers', 'why', 'stack', 'tiers', 'faq', 'related_project_id', 'related_category_id',
     'sort_order', 'status', 'published_at', 'meta_title', 'meta_description',
     'focus_keyword', 'canonical_url', 'noindex',
@@ -38,6 +38,7 @@ class Service extends Model implements HasMedia
     {
         return [
             'floating_metric' => 'array',
+            'section_copy' => 'array',
             'pains' => 'array',
             'offers' => 'array',
             'why' => 'array',

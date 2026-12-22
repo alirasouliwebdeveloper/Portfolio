@@ -25,6 +25,7 @@ class TestimonialForm
                 Select::make('rating')->options(array_combine(range(1, 5), range(1, 5)))->default(5)->required(),
                 Toggle::make('featured')->helperText('Shown on the home page.'),
                 Fields::image('avatar', 'Photo (optional)'),
+                Fields::altText('avatar_alt', required: false),
             ])->columns(2),
             Fields::language('name'),
         ]);

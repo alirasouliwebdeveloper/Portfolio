@@ -84,6 +84,14 @@ export type PostCard = {
 export type TocItem = { id: string; text: string; level: number };
 
 export type Post = PostCard & {
+  section_copy?: {
+    author_label?: string;
+    author_href?: string;
+    related_heading?: string;
+    related_label?: string;
+    related_href?: string;
+    next_label?: string;
+  } | null;
   body_html: string;
   toc: TocItem[];
   updated_at: string;
@@ -142,6 +150,17 @@ export type ProjectCard = {
 };
 
 export type Project = ProjectCard & {
+  section_copy?: {
+    live_label?: string;
+    overview_eyebrow?: string;
+    overview_heading?: string;
+    features_eyebrow?: string;
+    features_heading?: string;
+    screens_eyebrow?: string;
+    screens_heading?: string;
+    stack_heading?: string;
+    next_label?: string;
+  } | null;
   lead_html: string | null;
   client: string | null;
   role: string | null;
@@ -171,6 +190,32 @@ export type ServiceSummary = {
 };
 
 export type Service = ServiceSummary & {
+  section_copy?: {
+    pain_eyebrow?: string;
+    pain_heading?: string;
+    offer_eyebrow?: string;
+    offer_heading?: string;
+    tools_heading?: string;
+    about_label?: string;
+    about_href?: string;
+    work_heading?: string;
+    projects_label?: string;
+    projects_href?: string;
+    case_study_label?: string;
+    pricing_eyebrow?: string;
+    pricing_heading?: string;
+    pricing_text?: string;
+    popular_label?: string;
+    faq_heading?: string;
+    articles_heading?: string;
+    process_eyebrow?: string;
+    process_heading?: string;
+    cta_heading?: string;
+    cta_text?: string;
+    quote_href?: string;
+    quote_label?: string;
+    email_label?: string;
+  } | null;
   h1: string;
   hero_image: ApiImage | null;
   floating_metric: { value: string; label: string } | null;
@@ -266,17 +311,24 @@ export type PageContent<C = Record<string, unknown>> = {
   seo: Seo;
 };
 
+type SectionButton = { button_label?: string; button_href?: string };
+
 export type HomeContent = {
   hero: {
     chip: string;
     greeting: string;
+    heading?: string;
+    work_label?: string;
+    work_href?: string;
+    cv_label?: string;
+    cv_href?: string;
     lead: string;
     tech_label: string;
     technologies: string[];
     code_stack: string[];
     code_passion: string;
   };
-  about_teaser: { eyebrow: string; heading: string; text: string };
+  about_teaser: SectionButton & { eyebrow: string; heading: string; text: string };
   stack: {
     eyebrow: string;
     heading: string;
@@ -289,14 +341,14 @@ export type HomeContent = {
       service_slug: string | null;
     }[];
   };
-  projects: { eyebrow: string; heading: string };
+  projects: SectionButton & { eyebrow: string; heading: string };
   testimonials: { eyebrow: string; heading: string };
-  blog: { eyebrow: string; heading: string };
+  blog: SectionButton & { eyebrow: string; heading: string };
   contact: { eyebrow: string; heading: string; text: string };
 };
 
 export type AboutContent = {
-  hero: { chip: string; text: string };
+  hero: { chip: string; text: string; contact_label?: string; contact_href?: string; cv_label?: string; cv_href?: string };
   how: { eyebrow: string; heading: string; text: string };
   experience: { eyebrow: string; heading: string };
   toolbox: {
@@ -304,7 +356,7 @@ export type AboutContent = {
     heading: string;
     groups: { icon: IconName; title: string; tags: string[] }[];
   };
-  cta: { heading: string; text: string; button: string };
+  cta: { heading: string; text: string; button: string; href?: string };
   trust: { icon: IconName; value: string; label: string }[];
 };
 
@@ -314,8 +366,8 @@ export type ContactContent = {
 };
 
 export type BlogContent = { eyebrow: string; description: string };
-export type ProjectsContent = BlogContent;
-export type NotFoundContent = { text: string };
+export type ProjectsContent = BlogContent & { cta_heading?: string; cta_text?: string; cta_label?: string; cta_href?: string; empty_text?: string; list_heading?: string };
+export type NotFoundContent = { text: string; search_label?: string; search_placeholder?: string; home_label?: string; home_href?: string; blog_label?: string; blog_href?: string; quick_heading?: string; popular_heading?: string };
 
 export type Sitemap = {
   posts_per_page: number;

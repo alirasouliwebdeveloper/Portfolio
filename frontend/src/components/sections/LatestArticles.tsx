@@ -24,11 +24,11 @@ export function LatestArticles({
           </h2>
         </div>
         <Button
-          href="/blog"
+          href={content.button_href || "/blog"}
           variant="outline"
           className="text-ui desktop:h-11.5 h-11.5"
         >
-          View All Articles <ArrowUpRight className="size-3.5" />
+          {content.button_label || "View All Articles"} <ArrowUpRight className="size-3.5" />
         </Button>
       </div>
 

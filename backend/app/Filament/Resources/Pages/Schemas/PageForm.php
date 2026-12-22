@@ -49,12 +49,19 @@ class PageForm
                     Tab::make('Page')->icon('heroicon-o-document')->schema([
                         TextInput::make('title')->label('Title (H1)')->required()->maxLength(255)->live(debounce: 800)
                             ->helperText(fn (?Page $record): string => $record?->key === 'home'
-                                ? 'The hero shows this as the page heading.'
+                                ? 'Edit the visible home heading in Hero & intro.'
                                 : 'The heading at the top of the page.'),
                     ]),
                     Tab::make('Hero & intro')->icon('heroicon-o-home')->visible($is('home'))->schema([
                         Section::make('Hero')->columns(2)->schema([
                             TextInput::make('content.hero.chip')->maxLength(80),
+                            TextInput::make('content.hero.heading')->label('Highlighted heading')->maxLength(120),
+                            TextInput::make('content.hero.work_label')->label('Work button text')->maxLength(120),
+                            TextInput::make('content.hero.work_href')->label('Work button link')->maxLength(2048)
+                                ->regex('~^(?:/(?![/\x5c])[^\s\x5c]*|https?://[^\s\x5c]+)$~i'),
+                            TextInput::make('content.hero.cv_label')->label('CV button text')->maxLength(120),
+                            TextInput::make('content.hero.cv_href')->label('CV button link')->maxLength(2048)
+                                ->regex('~^(?:/(?![/\x5c])[^\s\x5c]*|https?://[^\s\x5c]+)$~i'),
                             TextInput::make('content.hero.greeting')->maxLength(80)->helperText('Shown before your name in the heading.'),
                             Textarea::make('content.hero.lead')->rows(2)->columnSpanFull()->helperText('The sentence under the sub-headline.'),
                             TextInput::make('content.hero.tech_label')->label('Technologies label')->maxLength(80),
@@ -64,6 +71,9 @@ class PageForm
                         ]),
                         Section::make('About teaser')->schema([
                             TextInput::make('content.about_teaser.eyebrow')->maxLength(80),
+                            TextInput::make('content.about_teaser.button_label')->label('about teaser button text')->maxLength(120),
+                            TextInput::make('content.about_teaser.button_href')->label('about teaser button link')->maxLength(2048)
+                                ->regex('~^(?:/(?![/\x5c])[^\s\x5c]*|https?://[^\s\x5c]+)$~i'),
                             TextInput::make('content.about_teaser.heading')->maxLength(255),
                             RichBodyField::compact('content.about_teaser.text')->label('Text'),
                         ]),
@@ -87,10 +97,16 @@ class PageForm
                         ]),
                         Section::make('Section headings')->columns(2)->schema([
                             TextInput::make('content.projects.eyebrow')->label('Projects: eyebrow'),
+                            TextInput::make('content.projects.button_label')->label('projects button text')->maxLength(120),
+                            TextInput::make('content.projects.button_href')->label('projects button link')->maxLength(2048)
+                                ->regex('~^(?:/(?![/\x5c])[^\s\x5c]*|https?://[^\s\x5c]+)$~i'),
                             TextInput::make('content.projects.heading')->label('Projects: heading'),
                             TextInput::make('content.testimonials.eyebrow')->label('Testimonials: eyebrow'),
                             TextInput::make('content.testimonials.heading')->label('Testimonials: heading'),
                             TextInput::make('content.blog.eyebrow')->label('Blog: eyebrow'),
+                            TextInput::make('content.blog.button_label')->label('blog button text')->maxLength(120),
+                            TextInput::make('content.blog.button_href')->label('blog button link')->maxLength(2048)
+                                ->regex('~^(?:/(?![/\x5c])[^\s\x5c]*|https?://[^\s\x5c]+)$~i'),
                             TextInput::make('content.blog.heading')->label('Blog: heading'),
                         ]),
                         Section::make('Contact teaser')->schema([
@@ -103,6 +119,12 @@ class PageForm
                         Section::make('Hero')->schema([
                             TextInput::make('content.hero.chip')->maxLength(80),
                             RichBodyField::compact('content.hero.text')->label('Text'),
+                            TextInput::make('content.hero.contact_label')->label('Get in touch button text')->maxLength(255),
+                            TextInput::make('content.hero.contact_href')->label('Get in touch button link')->maxLength(2048)
+                                ->regex('~^(?:/(?![/\x5c])[^\s\x5c]*|https?://[^\s\x5c]+)$~i'),
+                            TextInput::make('content.hero.cv_label')->label('CV button text')->maxLength(255),
+                            TextInput::make('content.hero.cv_href')->label('CV button link')->maxLength(2048)
+                                ->regex('~^(?:/(?![/\x5c])[^\s\x5c]*|https?://[^\s\x5c]+)$~i'),
                         ]),
                         Section::make('Sections')->columns(2)->schema([
                             TextInput::make('content.how.eyebrow')->label('How I work: eyebrow'),
@@ -129,6 +151,8 @@ class PageForm
                             TextInput::make('content.cta.heading'),
                             Textarea::make('content.cta.text')->rows(2),
                             TextInput::make('content.cta.button')->maxLength(60),
+                            TextInput::make('content.cta.href')->label('Call to action button link')->maxLength(2048)
+                                ->regex('~^(?:/(?![/\x5c])[^\s\x5c]*|https?://[^\s\x5c]+)$~i'),
                         ]),
                     ]),
                     Tab::make('Contact page')->icon('heroicon-o-envelope')->visible($is('contact'))->schema([
@@ -146,8 +170,27 @@ class PageForm
                         TextInput::make('content.eyebrow')->maxLength(80),
                         Textarea::make('content.description')->rows(3),
                     ]),
+                    Tab::make('Project list')->visible($is('projects'))->schema([
+                            TextInput::make('content.cta_heading')->label('Call to action heading')->maxLength(255),
+                            TextInput::make('content.cta_text')->label('Call to action text')->maxLength(255),
+                            TextInput::make('content.cta_label')->label('Call to action button text')->maxLength(255),
+                            TextInput::make('content.cta_href')->label('Call to action button link')->maxLength(2048)
+                                ->regex('~^(?:/(?![/\x5c])[^\s\x5c]*|https?://[^\s\x5c]+)$~i'),
+                            TextInput::make('content.empty_text')->label('Empty list text')->maxLength(255),
+                            TextInput::make('content.list_heading')->label('List heading')->maxLength(255),
+                    ]),
                     Tab::make('404 page')->icon('heroicon-o-exclamation-triangle')->visible($is('not_found'))->schema([
                         Textarea::make('content.text')->rows(3),
+                            TextInput::make('content.search_label')->label('Search label')->maxLength(255),
+                            TextInput::make('content.search_placeholder')->label('Search placeholder')->maxLength(255),
+                            TextInput::make('content.home_label')->label('Home button text')->maxLength(255),
+                            TextInput::make('content.home_href')->label('Home button link')->maxLength(2048)
+                                ->regex('~^(?:/(?![/\x5c])[^\s\x5c]*|https?://[^\s\x5c]+)$~i'),
+                            TextInput::make('content.blog_label')->label('Blog button text')->maxLength(255),
+                            TextInput::make('content.blog_href')->label('Blog button link')->maxLength(2048)
+                                ->regex('~^(?:/(?![/\x5c])[^\s\x5c]*|https?://[^\s\x5c]+)$~i'),
+                            TextInput::make('content.quick_heading')->label('Quick links heading')->maxLength(255),
+                            TextInput::make('content.popular_heading')->label('Popular articles heading')->maxLength(255),
                     ]),
                     Tab::make('Content')->icon('heroicon-o-document-text')->visible($is('privacy', 'terms'))->schema([
                         RichBodyField::make('body')->required(),

@@ -81,6 +81,35 @@ class ServiceForm
                         Select::make('posts')->label('Related articles')->relationship('posts', 'title')->multiple()->searchable()->preload()
                             ->helperText('Empty = newest posts of the related category.'),
                     ]),
+                    Tab::make('Section text and links')->schema([
+                        TextInput::make('section_copy.pain_eyebrow')->label('Pain eyebrow')->maxLength(255),
+                        TextInput::make('section_copy.pain_heading')->label('Pain heading')->maxLength(255),
+                        TextInput::make('section_copy.offer_eyebrow')->label('Offer eyebrow')->maxLength(255),
+                        TextInput::make('section_copy.offer_heading')->label('Offer heading')->maxLength(255),
+                        TextInput::make('section_copy.tools_heading')->label('Tools heading')->maxLength(255),
+                        TextInput::make('section_copy.about_label')->label('About label')->maxLength(255),
+                        TextInput::make('section_copy.about_href')->label('About href')->maxLength(2048)
+                            ->regex('~^(?:/(?![/\x5c])[^\s\x5c]*|https?://[^\s\x5c]+)$~i'),
+                        TextInput::make('section_copy.work_heading')->label('Work heading')->maxLength(255),
+                        TextInput::make('section_copy.projects_label')->label('Projects label')->maxLength(255),
+                        TextInput::make('section_copy.projects_href')->label('Projects href')->maxLength(2048)
+                            ->regex('~^(?:/(?![/\x5c])[^\s\x5c]*|https?://[^\s\x5c]+)$~i'),
+                        TextInput::make('section_copy.case_study_label')->label('Case study label')->maxLength(255),
+                        TextInput::make('section_copy.pricing_eyebrow')->label('Pricing eyebrow')->maxLength(255),
+                        TextInput::make('section_copy.pricing_heading')->label('Pricing heading')->maxLength(255),
+                        TextInput::make('section_copy.pricing_text')->label('Pricing text')->maxLength(255),
+                        TextInput::make('section_copy.popular_label')->label('Popular label')->maxLength(255),
+                        TextInput::make('section_copy.faq_heading')->label('Faq heading')->maxLength(255),
+                        TextInput::make('section_copy.articles_heading')->label('Articles heading')->maxLength(255),
+                        TextInput::make('section_copy.process_eyebrow')->label('Process eyebrow')->maxLength(255),
+                        TextInput::make('section_copy.process_heading')->label('Process heading')->maxLength(255),
+                        TextInput::make('section_copy.cta_heading')->label('Cta heading')->maxLength(255),
+                        TextInput::make('section_copy.cta_text')->label('Cta text')->maxLength(255),
+                        TextInput::make('section_copy.quote_href')->label('Quote href')->maxLength(2048)
+                            ->regex('~^(?:/(?![/\x5c])[^\s\x5c]*|https?://[^\s\x5c]+)$~i'),
+                        TextInput::make('section_copy.quote_label')->label('Quote label')->maxLength(255),
+                        TextInput::make('section_copy.email_label')->label('Email label')->maxLength(255),
+                    ]),
                     Tab::make('Publish')->icon('heroicon-o-calendar-days')->schema([Fields::publishing(), Fields::language('nav_label')]),
                 ],
                 input: fn (Get $get): SeoInput => SeoInput::fromPlainText(

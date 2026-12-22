@@ -23,6 +23,7 @@ class ProjectResource extends JsonResource
         $html = fn ($value) => ($rendered = RichHtml::html($value)) === '' ? null : $rendered;
 
         return [
+            'section_copy' => $this->section_copy,
             ...(new ProjectCardResource($this->resource))->toArray($request),
             'lead_html' => $html($this->lead),
             'client' => $this->client,

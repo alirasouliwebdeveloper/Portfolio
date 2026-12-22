@@ -66,23 +66,23 @@ export default async function ProjectsPage() {
 
       <Section aria-labelledby="project-list-title">
         <h2 id="project-list-title" className="sr-only">
-          All projects
+          {page.content.list_heading || "All projects"}
         </h2>
         {projects.length > 0 ? (
           <ProjectBrowser projects={projects} />
         ) : (
           <p className="text-lead text-muted">
-            New case studies are on the way.
+            {page.content.empty_text || "New case studies are on the way."}
           </p>
         )}
       </Section>
 
       <CtaBand
-        heading="Have a project in mind?"
-        text="Tell me what you need — you'll get a clear quote within two working days."
+        heading={page.content.cta_heading || "Have a project in mind?"}
+        text={page.content.cta_text || "Tell me what you need — you'll get a clear quote within two working days."}
       >
-        <Button href="/contact">
-          Get a Free Quote <ArrowUpRight className="size-3.5" />
+        <Button href={page.content.cta_href || "/contact"}>
+          {page.content.cta_label || "Get a Free Quote"} <ArrowUpRight className="size-3.5" />
         </Button>
       </CtaBand>
     </>

@@ -19,6 +19,7 @@ use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 
 #[Fillable([
+    'section_copy',
     'title', 'slug', 'locale', 'translation_of_id', 'summary', 'lead', 'client', 'role', 'timeline', 'year', 'live_url',
     'challenge', 'solution', 'result', 'features', 'stack', 'metrics', 'cover_alt',
     'testimonial_id', 'service_id', 'featured', 'sort_order', 'status', 'published_at',
@@ -37,6 +38,7 @@ class Project extends Model implements HasMedia
     protected function casts(): array
     {
         return [
+            'section_copy' => 'array',
             'features' => 'array',
             'stack' => 'array',
             'metrics' => 'array',

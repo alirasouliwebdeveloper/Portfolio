@@ -27,8 +27,8 @@ export function FeaturedProjects({
         ))}
       </div>
       <div className="mt-12 flex justify-center">
-        <Button href="/projects" variant="outline">
-          View All Projects <ArrowUpRight className="size-3.5" />
+        <Button href={content.button_href || "/projects"} variant="outline">
+          {content.button_label || "View All Projects"} <ArrowUpRight className="size-3.5" />
         </Button>
       </div>
     </Section>

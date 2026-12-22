@@ -41,7 +41,7 @@ export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
         {testimonial.avatar ? (
           <Image
             src={testimonial.avatar.card ?? testimonial.avatar.url}
-            alt=""
+            alt={testimonial.avatar.alt}
             width={48}
             height={48}
             className="size-12 rounded-full object-cover"

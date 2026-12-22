@@ -19,8 +19,8 @@ export function PainSection({ service }: { service: Service }) {
   return (
     <Section variant="alt" aria-labelledby="pain-title">
       <SectionHeading
-        eyebrow="Sound familiar?"
-        title="Is this for you?"
+        eyebrow={service.section_copy?.pain_eyebrow || "Sound familiar?"}
+        title={service.section_copy?.pain_heading || "Is this for you?"}
         id="pain-title"
       />
       <div className="gap-grid desktop:grid-cols-3 mt-12 grid">
@@ -43,8 +43,8 @@ export function OffersSection({ service }: { service: Service }) {
   return (
     <Section aria-labelledby="offers-title">
       <SectionHeading
-        eyebrow="What you get"
-        title={`${service.title} — what's included`}
+        eyebrow={service.section_copy?.offer_eyebrow || "What you get"}
+        title={service.section_copy?.offer_heading || `${service.title} — what's included`}
         id="offers-title"
       />
       <div className="tablet:grid-cols-2 tablet:gap-6 desktop:grid-cols-3 mt-12 grid gap-4">
@@ -102,7 +102,7 @@ export function StackSection({ service }: { service: Service }) {
 
         <Card hover className="desktop:p-11 flex flex-col p-8">
           <h3 className="text-text text-[1.1875rem] font-semibold">
-            Tools I use for this
+            {service.section_copy?.tools_heading || "Tools I use for this"}
           </h3>
           <ul className="mt-5.5 flex flex-wrap gap-2.5">
             {service.stack.map((tool) => (
@@ -112,10 +112,10 @@ export function StackSection({ service }: { service: Service }) {
             ))}
           </ul>
           <Link
-            href="/about"
+            href={service.section_copy?.about_href || "/about"}
             className="border-divider text-ui text-link mt-6 flex items-center gap-2 border-t pt-5"
           >
-            More about how I work <ArrowUpRight className="size-3.5" />
+            {service.section_copy?.about_label || "More about how I work"} <ArrowUpRight className="size-3.5" />
           </Link>
         </Card>
       </div>
@@ -134,15 +134,15 @@ export function WorkSection({ service }: { service: Service }) {
         <div>
           <Eyebrow>Case study</Eyebrow>
           <h2 id="work-title" className="text-h2 tracking-h2 text-text mt-2.5">
-            Related work
+            {service.section_copy?.work_heading || "Related work"}
           </h2>
         </div>
         <Button
-          href="/projects"
+          href={service.section_copy?.projects_href || "/projects"}
           variant="outline"
           className="text-ui max-tablet:hidden h-11.5"
         >
-          All Projects <ArrowUpRight className="size-3.5" />
+          {service.section_copy?.projects_label || "All Projects"} <ArrowUpRight className="size-3.5" />
         </Button>
       </div>
 
@@ -178,7 +178,7 @@ export function WorkSection({ service }: { service: Service }) {
             </dl>
           ) : null}
           <span className="text-ui text-link mt-2 flex items-center gap-2">
-            Read the case study <ArrowUpRight className="size-3.5" />
+            {service.section_copy?.case_study_label || "Read the case study"} <ArrowUpRight className="size-3.5" />
           </span>
         </div>
       </Link>
@@ -225,9 +225,9 @@ export function PricingSection({ service }: { service: Service }) {
   return (
     <Section aria-labelledby="pricing-title">
       <SectionHeading
-        eyebrow="Pricing"
-        title="Clear starting prices"
-        description="Every project gets a fixed written quote. These ranges help you plan."
+        eyebrow={service.section_copy?.pricing_eyebrow || "Pricing"}
+        title={service.section_copy?.pricing_heading || "Clear starting prices"}
+        description={service.section_copy?.pricing_text || "Every project gets a fixed written quote. These ranges help you plan."}
         id="pricing-title"
       />
       <div className="desktop:grid-cols-3 mt-14 grid items-stretch gap-8">
@@ -246,7 +246,7 @@ export function PricingSection({ service }: { service: Service }) {
             >
               {tier.highlighted ? (
                 <span className="rounded-tag bg-accent absolute start-9 -top-3 px-3 py-1 text-xs font-semibold text-white">
-                  Most popular
+                  {service.section_copy?.popular_label || "Most popular"}
                 </span>
               ) : null}
               <h3 className="text-text text-xl font-semibold">{tier.name}</h3>
@@ -300,7 +300,7 @@ export function FaqSection({ service }: { service: Service }) {
             id="service-faq-title"
             className="text-h2 tracking-h2 text-text mt-2.5"
           >
-            Questions about {service.nav_label}
+            {service.section_copy?.faq_heading || `Questions about ${service.nav_label}`}
           </h2>
           <p className="text-subhead text-muted mt-4">
             More general questions are answered on the{" "}
@@ -337,7 +337,7 @@ export function ArticlesSection({ service }: { service: Service }) {
             id="service-articles-title"
             className="text-h2 tracking-h2 text-text mt-2.5"
           >
-            Related articles
+            {service.section_copy?.articles_heading || "Related articles"}
           </h2>
         </div>
         {service.related_category ? (

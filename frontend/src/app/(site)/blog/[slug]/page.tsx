@@ -206,12 +206,12 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
                   ) : null}
                 </div>
                 <Button
-                  href="/about"
+                  href={post.section_copy?.author_href || "/about"}
                   variant="outline"
                   size="sm"
                   className="shrink-0"
                 >
-                  About me
+                  {post.section_copy?.author_label || "About me"}
                 </Button>
               </div>
             </div>
@@ -249,7 +249,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
                 rel="next"
               >
                 <span className="text-caption text-dim flex items-center justify-end gap-1.5">
-                  Next article <ChevronRight className="size-3.5" />
+                  {post.section_copy?.next_label || "Next article"} <ChevronRight className="size-3.5" />
                 </span>
                 <span className="text-ui text-text font-semibold">
                   {post.next.title}
@@ -269,15 +269,15 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
                 id="related-title"
                 className="text-h2 tracking-h2 text-text mt-2.5"
               >
-                Related Articles
+                {post.section_copy?.related_heading || "Related Articles"}
               </h2>
             </div>
             <Button
-              href="/blog"
+              href={post.section_copy?.related_href || "/blog"}
               variant="outline"
               className="text-ui max-tablet:hidden h-11.5"
             >
-              View All <ArrowUpRight className="size-3.5" />
+              {post.section_copy?.related_label || "View All"} <ArrowUpRight className="size-3.5" />
             </Button>
           </div>
           <ul className="gap-grid tablet:grid-cols-2 desktop:grid-cols-3 mt-10 grid">

@@ -38,6 +38,7 @@ class ServiceResource extends JsonResource
         $why = $this->why ?? [];
 
         return [
+            'section_copy' => $this->section_copy,
             ...$summary,
             'h1' => $this->h1,
             'hero_image' => self::imageOf($this->resource, 'hero_image', $this->hero_image_alt),

@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\MediaLibrary\HasMedia;
 
-#[Fillable(['quote', 'name', 'locale', 'translation_of_id', 'role', 'company', 'initials', 'rating', 'featured', 'sort_order'])]
+#[Fillable(['quote', 'name', 'locale', 'translation_of_id', 'role', 'company', 'initials', 'avatar_alt', 'rating', 'featured', 'sort_order'])]
 class Testimonial extends Model implements HasMedia
 {
     use HasFactory, HasTranslations, RegistersImageConversions;

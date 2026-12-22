@@ -29,8 +29,8 @@ export function AboutTeaser({
             {content.heading}
           </h2>
           <RichContent html={content.text} className="mt-5 leading-[1.75]" />
-          <Button href="/about" variant="outline" size="sm" className="mt-7.5">
-            Learn More About Me{" "}
+          <Button href={content.button_href || "/about"} variant="outline" size="sm" className="mt-7.5">
+            {content.button_label || "Learn More About Me"}{" "}
             <User className="size-4" strokeWidth={1.8} aria-hidden="true" />
           </Button>
         </div>

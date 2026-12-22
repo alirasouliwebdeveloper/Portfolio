@@ -27,6 +27,7 @@ class PostResource extends JsonResource
         $link = fn (?Post $post) => $post ? ['slug' => $post->slug, 'title' => $post->title] : null;
 
         return [
+            'section_copy' => $this->section_copy,
             ...(new PostCardResource($this->resource))->toArray($request),
             'body_html' => $body['html'],
             'toc' => $body['toc'],

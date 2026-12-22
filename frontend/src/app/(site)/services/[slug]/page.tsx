@@ -90,8 +90,8 @@ export default async function ServicePage({
       <StackSection service={service} />
       <Section aria-labelledby="how-it-works-title">
         <SectionHeading
-          eyebrow="How it works"
-          title="From first call to launch"
+          eyebrow={service.section_copy?.process_eyebrow || "How it works"}
+          title={service.section_copy?.process_heading || "From first call to launch"}
           id="how-it-works-title"
         />
         <div className="mt-12">
@@ -106,15 +106,15 @@ export default async function ServicePage({
         services={services.filter((item) => item.slug !== service.slug)}
       />
       <CtaBand
-        heading="Ready to start your project?"
-        text="Tell me what you need — you'll get a clear quote within two working days."
+        heading={service.section_copy?.cta_heading || "Ready to start your project?"}
+        text={service.section_copy?.cta_text || "Tell me what you need — you'll get a clear quote within two working days."}
       >
-        <Button href={`/contact?service=${service.slug}`}>
-          Get a Free Quote <ArrowUpRight className="size-3.5" />
+        <Button href={service.section_copy?.quote_href || `/contact?service=${service.slug}`}>
+          {service.section_copy?.quote_label || "Get a Free Quote"} <ArrowUpRight className="size-3.5" />
         </Button>
         {settings.contact.email ? (
           <Button href={`mailto:${settings.contact.email}`} variant="outline">
-            <Icon name="mail" className="size-4" /> Email Me
+            <Icon name="mail" className="size-4" /> {service.section_copy?.email_label || "Email Me"}
           </Button>
         ) : null}
       </CtaBand>

@@ -124,7 +124,7 @@ export default async function ProjectPage({
                 fullWidth
                 className="tablet:w-auto"
               >
-                Visit Live Site <ArrowUpRight className="size-3.5" />
+                {project.section_copy?.live_label || "Visit Live Site"} <ArrowUpRight className="size-3.5" />
               </Button>
             ) : null}
             {project.service ? (
@@ -161,8 +161,8 @@ export default async function ProjectPage({
       {overview.length > 0 ? (
         <Section variant="alt" aria-labelledby="overview-title">
           <SectionHeading
-            eyebrow="Overview"
-            title="From problem to launch"
+            eyebrow={project.section_copy?.overview_eyebrow || "Overview"}
+            title={project.section_copy?.overview_heading || "From problem to launch"}
             id="overview-title"
           />
           <div className="gap-grid desktop:grid-cols-3 mt-12 grid">
@@ -188,8 +188,8 @@ export default async function ProjectPage({
       {project.features.length > 0 ? (
         <Section aria-labelledby="features-title">
           <SectionHeading
-            eyebrow="What I built"
-            title="Key features"
+            eyebrow={project.section_copy?.features_eyebrow || "What I built"}
+            title={project.section_copy?.features_heading || "Key features"}
             id="features-title"
           />
           <div className="tablet:grid-cols-2 tablet:gap-6 desktop:grid-cols-3 mt-12 grid gap-4">
@@ -221,8 +221,8 @@ export default async function ProjectPage({
       {project.screens.length > 0 ? (
         <Section variant="alt" aria-labelledby="screens-title">
           <SectionHeading
-            eyebrow="Screens"
-            title="A closer look"
+            eyebrow={project.section_copy?.screens_eyebrow || "Screens"}
+            title={project.section_copy?.screens_heading || "A closer look"}
             id="screens-title"
           />
           <ScreenGallery screens={project.screens} />
@@ -240,7 +240,7 @@ export default async function ProjectPage({
                 id="built-with-title"
                 className="tablet:text-[1.875rem] desktop:text-[2rem] mt-2.5 text-[1.625rem] font-semibold"
               >
-                Built with
+                {project.section_copy?.stack_heading || "Built with"}
               </h2>
             </div>
             <ul className="desktop:justify-end flex flex-wrap gap-2.5">
@@ -298,7 +298,7 @@ export default async function ProjectPage({
               </h2>
               <p className="text-body text-muted">{project.next.summary}</p>
               <span className="text-ui text-link mt-2 flex items-center gap-2">
-                View Case Study <ArrowUpRight className="size-3.5" />
+                {project.section_copy?.next_label || "View Case Study"} <ArrowUpRight className="size-3.5" />
               </span>
             </div>
             <div className="relative aspect-16/10">

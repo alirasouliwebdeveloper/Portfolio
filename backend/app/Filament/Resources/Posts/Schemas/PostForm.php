@@ -50,6 +50,16 @@ class PostForm
                             Fields::altText('cover_alt'),
                         ]),
                     ]),
+                    Tab::make('Section text and links')->schema([
+                        TextInput::make('section_copy.author_label')->label('Author label')->maxLength(255),
+                        TextInput::make('section_copy.author_href')->label('Author href')->maxLength(2048)
+                            ->regex('~^(?:/(?![/\x5c])[^\s\x5c]*|https?://[^\s\x5c]+)$~i'),
+                        TextInput::make('section_copy.related_heading')->label('Related heading')->maxLength(255),
+                        TextInput::make('section_copy.related_label')->label('Related label')->maxLength(255),
+                        TextInput::make('section_copy.related_href')->label('Related href')->maxLength(2048)
+                            ->regex('~^(?:/(?![/\x5c])[^\s\x5c]*|https?://[^\s\x5c]+)$~i'),
+                        TextInput::make('section_copy.next_label')->label('Next label')->maxLength(255),
+                    ]),
                     Tab::make('Publish')->icon('heroicon-o-calendar-days')->schema([Fields::publishing(), Fields::language('title')]),
                 ],
                 input: fn (Get $get): SeoInput => SeoInput::fromPage(

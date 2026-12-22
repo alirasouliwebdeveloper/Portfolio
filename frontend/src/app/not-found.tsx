@@ -54,21 +54,21 @@ export default async function NotFound() {
             </p>
             <SearchInput
               visibleLabel
-              label="Search the site"
-              placeholder="Articles, projects, services…"
+              label={page?.content.search_label || "Search the site"}
+              placeholder={page?.content.search_placeholder || "Articles, projects, services…"}
               className="mt-8 w-full max-w-130"
             />
             <div className="tablet:w-auto tablet:flex-row mt-6 flex w-full flex-col gap-3">
-              <Button href="/" fullWidth className="tablet:w-auto">
-                Back to Home <Icon name="home" className="size-4" />
+              <Button href={page?.content.home_href || "/"} fullWidth className="tablet:w-auto">
+                {page?.content.home_label || "Back to Home"} <Icon name="home" className="size-4" />
               </Button>
               <Button
-                href="/blog"
+                href={page?.content.blog_href || "/blog"}
                 variant="outline"
                 fullWidth
                 className="tablet:w-auto"
               >
-                Browse the Blog{" "}
+                {page?.content.blog_label || "Browse the Blog"}{" "}
                 <BookOpen
                   className="size-4"
                   strokeWidth={1.8}
@@ -110,7 +110,7 @@ export default async function NotFound() {
               id="quick-links-title"
               className="text-card-title-lg text-text font-semibold"
             >
-              Quick links
+              {page?.content.quick_heading || "Quick links"}
             </h2>
             <ul className="tablet:grid-cols-2 mt-6 grid gap-4">
               {quickLinks.map((link) => (
@@ -128,7 +128,7 @@ export default async function NotFound() {
           </div>
           <div>
             <h2 className="text-card-title-lg text-text font-semibold">
-              Popular articles
+              {page?.content.popular_heading || "Popular articles"}
             </h2>
             <ul className="mt-6 flex flex-col gap-4">
               {popular.data.map((post) => (
